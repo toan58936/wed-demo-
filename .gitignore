@@ -1,0 +1,25 @@
+# Dependencies and generated files
+node_modules/
+dist/
+build/
+*.log
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Test outputs
+coverage/
+playwright-report/
+test-results/
+
+# Local datasets and internal prototype
+/data/*
+!/data/README.md
+/docs/Web-V1-Dashboard-Data-IT.html
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
