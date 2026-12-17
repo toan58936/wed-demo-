@@ -1,0 +1,25 @@
+{
+  "name": "wed-job-data",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ứng dụng web nội bộ phục vụ thống kê và phân tích dữ liệu tuyển dụng Data/IT.",
+  "author": "Nguyen Van Toan",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "24.x",
+    "npm": "11.x"
+  },
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/toan58936/wed-demo-.git"
+  },
+  "bugs": {
+    "url": "https://github.com/toan58936/wed-demo-/issues"
+  },
+  "homepage": "https://github.com/toan58936/wed-demo-#readme",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ]
+}
