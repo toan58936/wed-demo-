@@ -9,7 +9,12 @@
     "node": "24.x",
     "npm": "11.x"
   },
-  "scripts": {},
+  "scripts": {
+    "lint": "eslint apps/api/src apps/api/test",
+    "format:check": "prettier --check apps/api/src apps/api/test eslint.config.mjs",
+    "format": "prettier --write apps/api/src apps/api/test eslint.config.mjs",
+    "check": "npm run format:check && npm run lint && npm run typecheck -w apps/api && npm test -w apps/api"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/toan58936/wed-demo-.git"
@@ -21,5 +26,13 @@
   "workspaces": [
     "apps/api",
     "apps/web"
-  ]
+  ],
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "3.10.3",
+    "typescript": "5.9",
+    "typescript-eslint": "^8.76.0"
+  }
 }

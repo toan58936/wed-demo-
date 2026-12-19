@@ -26,3 +26,36 @@ Người vận hành nạp một tệp Parquet đã chuẩn hóa. Sau khi đăng
 Đợt mẫu ngày 23/08/2026 có 543 tin, gồm 360 tin TopCV và 183 tin ITviec. Sau khi nạp, đối chiếu ba số này trước khi kiểm tra bộ lọc. Chỉ sử dụng chúng cho đợt mẫu.
 
 Khi từng phần chạy được, bổ sung phiên bản công cụ, cách chuẩn bị cơ sở dữ liệu, lệnh khởi động và lệnh kiểm thử đã chạy thành công trên một bản sao mới của kho mã.
+
+
+## Naming Convention
+
+Các thành phần trong mã nguồn Backend sử dụng tên tiếng Anh
+và tuân thủ những quy ước sau.
+
+| Thành phần | Quy ước | Ví dụ |
+|---|---|---|
+| Folder | kebab-case | recruitment-analytics |
+| File | kebab-case | create-app.ts |
+| NestJS File | name.role.ts | health.controller.ts |
+| Variable | camelCase | totalJobs |
+| Function | camelCase | getRoleRankings() |
+| Class | PascalCase | HealthController |
+| Interface | PascalCase | RankingReader |
+| Type | PascalCase | JobSource |
+| Boolean | is/has/can/should | isAuthenticated |
+| Shared Constant | UPPER_SNAKE_CASE | MAX_LOGIN_ATTEMPTS |
+| Environment Variable | UPPER_SNAKE_CASE | DATABASE_URL |
+| API Endpoint | kebab-case | /api/v1/role-rankings |
+| JSON Property | camelCase | totalJobs |
+| Database Table | snake_case | job_postings |
+| Database Column | snake_case | minimum_salary |
+| Test File | name.test.mjs | health.test.mjs |
+
+### Nguyên tắc chung
+
+- Sử dụng tên thể hiện rõ trách nhiệm và ý nghĩa nghiệp vụ.
+- Ưu tiên động từ khi đặt tên hàm thực hiện hành động.
+- Sử dụng thuật ngữ nhất quán giữa các module.
+- Hạn chế viết tắt gây khó hiểu.
+- Chỉ tạo file và thư mục khi có nhu cầu triển khai thực tế.

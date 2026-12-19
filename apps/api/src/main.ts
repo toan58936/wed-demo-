@@ -3,7 +3,6 @@ import { createApp } from './create-app.js';
 
 async function bootstrap() {
   const app = await createApp();
-
   const config = app.get(ConfigService);
 
   const host = config.getOrThrow<string>('HOST');
