@@ -1,0 +1,17 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model DataBatch {
+  batchRef    String   @id @map("batch_ref")
+  batchDate   DateTime @map("batch_date") @db.Date
+  fileHash    String   @map("file_hash")
+  publishedAt DateTime @default(now()) @map("published_at") @db.Timestamptz()
+
+  @@map("data_batch")
+}

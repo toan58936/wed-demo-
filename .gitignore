@@ -3,6 +3,7 @@ node_modules/
 dist/
 build/
 *.log
+apps/api/src/generated/
 
 # Local environment
 .env

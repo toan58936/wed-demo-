@@ -13,6 +13,7 @@
     "lint": "eslint apps/api/src apps/api/test",
     "format:check": "prettier --check apps/api/src apps/api/test eslint.config.mjs",
     "format": "prettier --write apps/api/src apps/api/test eslint.config.mjs",
+    "db:migrate": "npm run db:migrate -w apps/api --",
     "check": "npm run format:check && npm run lint && npm run typecheck -w apps/api && npm test -w apps/api"
   },
   "repository": {

@@ -50,7 +50,7 @@ và tuân thủ những quy ước sau.
 | JSON Property | camelCase | totalJobs |
 | Database Table | snake_case | job_postings |
 | Database Column | snake_case | minimum_salary |
-| Test File | name.test.mjs | health.test.mjs |
+| Test File | name.test.ts | health.test.ts |
 
 ### Nguyên tắc chung
 
