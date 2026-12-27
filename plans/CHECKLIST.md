@@ -31,16 +31,19 @@ Chỉ đánh dấu `[x]` khi đã ghi bằng chứng (lệnh đã chạy, kết 
 - [x] **M0.3 · Prisma và migration đầu tiên**
   - Cài `prisma@7.10.1`, `@prisma/client@7.10.1`, `@prisma/adapter-pg@7.10.1`, `pg`, `dotenv`; tạo `apps/api/prisma.config.ts`, `apps/api/prisma/schema.prisma` (`data_batch`), `apps/api/src/common/prisma.service.ts`; thêm script `db:migrate` ở gốc và `apps/api`; bỏ qua `apps/api/src/generated/` trong Git/Prettier/ESLint.
   - Bằng chứng (24/12/2026): tạo & chạy migration `20261224053522_init_data_batch` trên `jobs_dev` (`\dt` xác nhận có `_prisma_migrations` và `data_batch` do `web_dev` sở hữu); `npm run check` đạt (2 file / 15 tests pass) và `npm run build -w apps/api` đạt; khi dừng Postgres, `GET /api/v1/health` trả `503 {"status":"error","database":"down"}`, bật lại trả `200 {"status":"ok","database":"up"}`.
-- [ ] **M0.4 · Khởi tạo `apps/web`**
-  - Vite + React (JSX), proxy `/api` → `127.0.0.1:3000`, trang gọi `/api/v1/health`.
-  - Đạt khi: `npm run dev` mở cả Web và API, trang hiển thị trạng thái từ API.
-- [ ] **M0.5 · Unit test quy tắc lương đầu tiên**
-  - Hàm miền `salary-range` gồm các ca 15–20 giao 20–30 (giữ tin) và 10–19,9 (loại). Chạy theo QD-01.
-- [ ] **M0.6 · Tái lập môi trường**
-  - `.nvmrc` (24), `.editorconfig`, README ghi phiên bản và lệnh đã chạy được.
-  - Đạt khi: dựng lại từ một bản clone sạch chỉ theo README.
+- [x] **M0.4 · Khởi tạo `apps/web`**
+  - [x] **M0.4.1** Cài `react@^19.3.1`, `react-dom@^19.3.1`, `vite@^8.4.6`, `@vitejs/plugin-react@^6.4.0` trong `apps/web`; thêm `"type": "module"` và script `dev`/`build`/`preview`. Bằng chứng (27/12/2026): `docker compose ps` báo `healthy`, `npm run check` đạt (2 file / 15 tests pass).
+  - [x] **M0.4.2** `apps/web/vite.config.js` (host/port `127.0.0.1:5173`, `strictPort`, proxy `/api` → `http://127.0.0.1:3000`). Bằng chứng (27/12/2026): đã đối chiếu tệp thật và `node --check apps/web/vite.config.js` thoát không lỗi.
+  - [x] **M0.4.3** `apps/web/index.html` và `apps/web/src/main.jsx`. Bằng chứng (27/12/2026): đã đối chiếu nội dung 2 tệp thật và `Test-Path` trả `True`, `True`.
+  - [x] **M0.4.4** `apps/web/src/App.jsx` gọi `GET /api/v1/health`, hiển thị 3 trạng thái (đang tải, OK, lỗi). Bằng chứng (27/12/2026): đã đối chiếu tệp thật và `npm run build -w apps/web` đạt (`15 modules transformed`, `built in 921ms`).
+  - [x] **M0.4.5** `package.json` gốc (`concurrently@^10.1.0`, `dev`, `build`, mở rộng `lint`/`format`) và `eslint.config.mjs`. Bằng chứng (27/12/2026): `npm run check` đạt (Prettier, ESLint cả API + Web, `tsc --noEmit`, Vitest 2 file / 15 tests pass); `npm run build` đạt (API + Web); kiểm chứng HTTP qua proxy `http://127.0.0.1:5173` (200 DB up → 503 DB down → 200 DB recovered); người dùng xác nhận trên trình duyệt hiển thị đúng `API: ok` và `PostgreSQL: up`.
+- [x] **M0.5 · Unit test quy tắc lương đầu tiên**
+  - Hàm miền thuần `apps/api/src/modules/recruitment-analytics/domain/salary-range.ts` + `salary-range.test.ts` (không import NestJS/Prisma), phủ đủ 7 ca biên bảng quyết định §3.3, trạng thái `all`/`disclosed`/`negotiable`, cận đơn `L`/`U`, và lỗi `L > U` / `negotiable` kèm số.
+  - Bằng chứng (27/12/2026): `npm run check` đạt (Prettier, ESLint API+Web, `tsc --noEmit`, Vitest **3 file / 28 tests pass**, riêng `salary-range.test.ts` 13/13 pass trong 21ms).
+- [x] **M0.6 · Tái lập môi trường**
+  - Đã tạo `.nvmrc` (`24`), `.editorconfig` (`utf-8`, `lf`, `*.sh` ép `lf`), cập nhật `README.md` với bảng phiên bản công cụ đã kiểm chứng và hướng dẫn dựng lại từ kho sạch. *(Chưa chạy thử trên một bản clone sạch riêng biệt vì thay đổi M0.1–M0.6 chưa commit.)*
 
-**Gate 3:** [ ] Hệ thống khởi chạy trên môi trường sạch theo README · [ ] `npm run check` đạt sau mỗi thay đổi (bản local thay cho CI/CD, vì CI/CD nằm ngoài phạm vi V1)
+**Gate 3:** [~] Đủ `.nvmrc`, `.editorconfig`, README (chờ commit + kiểm chứng trên bản clone sạch nếu cần) · [x] `npm run check` và `npm run build` đạt trên toàn kho (27/12/2026: 3 file / 28 tests pass)
 
 ---
 

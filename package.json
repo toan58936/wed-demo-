@@ -10,10 +10,12 @@
     "npm": "11.x"
   },
   "scripts": {
-    "lint": "eslint apps/api/src apps/api/test",
-    "format:check": "prettier --check apps/api/src apps/api/test eslint.config.mjs",
-    "format": "prettier --write apps/api/src apps/api/test eslint.config.mjs",
+    "lint": "eslint apps/api/src apps/api/test apps/web/src",
+    "format:check": "prettier --check apps/api/src apps/api/test apps/web/src apps/web/vite.config.js eslint.config.mjs",
+    "format": "prettier --write apps/api/src apps/api/test apps/web/src apps/web/vite.config.js eslint.config.mjs",
     "db:migrate": "npm run db:migrate -w apps/api --",
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev -w apps/api\" \"npm run dev -w apps/web\"",
+    "build": "npm run build -w apps/api && npm run build -w apps/web",
     "check": "npm run format:check && npm run lint && npm run typecheck -w apps/api && npm test -w apps/api"
   },
   "repository": {
@@ -30,6 +32,7 @@
   ],
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "concurrently": "^10.1.0",
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
     "prettier": "3.10.3",
