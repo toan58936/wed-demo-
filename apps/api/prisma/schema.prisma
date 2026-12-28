@@ -8,10 +8,39 @@ datasource db {
 }
 
 model DataBatch {
-  batchRef    String   @id @map("batch_ref")
-  batchDate   DateTime @map("batch_date") @db.Date
-  fileHash    String   @map("file_hash")
-  publishedAt DateTime @default(now()) @map("published_at") @db.Timestamptz()
+  batchRef    String       @id @map("batch_ref")
+  batchDate   DateTime     @map("batch_date") @db.Date
+  fileHash    String       @map("file_hash")
+  publishedAt DateTime     @default(now()) @map("published_at") @db.Timestamptz()
+  activeBatch ActiveBatch?
+  jobPostings JobPosting[]
 
   @@map("data_batch")
+}
+
+model ActiveBatch {
+  id        Int       @id @default(1)
+  batchRef  String    @unique @map("batch_ref")
+  dataBatch DataBatch @relation(fields: [batchRef], references: [batchRef], onDelete: Restrict)
+
+  @@map("active_batch")
+}
+
+model JobPosting {
+  batchRef       String    @map("batch_ref")
+  source         String
+  jobId          String    @map("job_id")
+  jobRole        String    @map("job_role")
+  locations      String[]
+  jobSkills      String[]  @map("job_skills")
+  seniorityLevel String    @map("seniority_level")
+  workMode       String    @map("work_mode")
+  salaryStatus   String    @map("salary_status")
+  salaryMin      Decimal?  @map("salary_min") @db.Decimal
+  salaryMax      Decimal?  @map("salary_max") @db.Decimal
+  salaryCurrency String    @map("salary_currency")
+  dataBatch      DataBatch @relation(fields: [batchRef], references: [batchRef], onDelete: Cascade)
+
+  @@id([batchRef, source, jobId])
+  @@map("job_posting")
 }

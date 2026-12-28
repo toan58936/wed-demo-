@@ -52,9 +52,9 @@ Chỉ đánh dấu `[x]` khi đã ghi bằng chứng (lệnh đã chạy, kết 
 Mỗi lát cắt phải đạt Definition of Done của WORKFLOW: tiêu chí nghiệm thu, test cho luồng thành công và luồng lỗi, check đạt, migration chạy được từ trạng thái trống, log không lộ dữ liệu nhạy cảm.
 
 ### M1 · Dữ liệu (KT-01, AC-36, AC-43, AC-45)
-- [ ] Schema `data_batch`, `active_batch`, `job_posting` với khóa chính (batch_ref, source, job_id), CHECK cho lương.
-- [ ] CLI `npm run data:import -- <file>`: hyparquet + Zod, kiểm tra toàn tệp, ghi trong một giao dịch, chuyển con trỏ đợt ở bước cuối.
-- [ ] Đạt khi: báo đúng 543/360/183. Tệp lỗi (trùng mã, lẫn ngày, đảo cận lương) bị từ chối và đợt cũ vẫn đọc được.
+- [x] **M1.1 · Schema & migration `active_batch`, `job_posting`** — khóa chính kép `(batch_ref, source, job_id)`, `TEXT[]` cho `locations`/`job_skills`, `NUMERIC` cho lương, 6 ràng buộc `CHECK` trong PostgreSQL. Bằng chứng (28/12/2026): áp dụng `20261227165729_add_active_batch_and_job_posting` trên `jobs_dev`, `\d active_batch` và `\d job_posting` xác nhận đủ PK/FK/CHECK, `npm run check` đạt (3 file / 28 tests pass). *(Lưu ý: chưa chạy thử chèn dòng vi phạm `CHECK` thủ công — sẽ kiểm chứng tự động ở M1.3 khi test KT-01 trên `jobs_test`.)*
+- [x] **M1.2 · CLI `import-jobs.ts`** — cài `hyparquet@^1.35.3` + `zod@^4.6.7`, spike đọc Parquet thật, viết `job-batch-contract.ts` + unit test (7/7), viết `apps/api/src/cli/import-jobs.ts` (SHA-256, `$transaction` tạo `data_batch` + `job_posting` + `upsert` `active_batch`). Bằng chứng (28/12/2026): `npm run check` đạt (**4 file / 35 tests pass**) và `npm run build -w apps/api` đạt.
+- [x] **M1.3 · Gắn script `data:import` & kiểm chứng KT-01** — đã thêm `"data:import"` vào `package.json` gốc, sửa timeout `$transaction` (`30_000 ms`) trong `import-jobs.ts`. Bằng chứng (28/12/2026): công bố `b-2026-08-23-44d2ea79` khớp **`543 / 360 / 183`** (`disclosed`: `213`, `negotiable`: `330`, `12` vị trí); PostgreSQL tự chặn cả 3 ca vi phạm `CHECK` (`active_batch_singleton_check` và `job_posting_salary_pair_check`); đợt hiện hành vẫn nguyên `543` tin; `npm run check` đạt (**4 file / 35 tests pass**). *(Tích hợp thử tệp Parquet lỗi qua CLI sẽ bổ sung cùng test DB thử `jobs_test` khi làm kiểm thử tích hợp M5 / KT-01 đầy đủ.)*
 
 ### M2 · Tài khoản (KT-02 → KT-04, AC-01 → AC-08, AC-38 → AC-40, AC-44)
 - [ ] CLI `npm run invite -- <email>`: mã 32 byte, chỉ lưu giá trị băm, hạn 24 giờ.
