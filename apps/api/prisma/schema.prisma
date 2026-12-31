@@ -44,3 +44,33 @@ model JobPosting {
   @@id([batchRef, source, jobId])
   @@map("job_posting")
 }
+model Invitation {
+  id        String    @id @default(uuid()) @db.Uuid
+  email     String
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz()
+  usedAt    DateTime? @map("used_at") @db.Timestamptz()
+  user      AppUser?
+
+  @@map("invitation")
+}
+
+model AppUser {
+  id           String     @id @default(uuid()) @db.Uuid
+  email        String     @unique
+  passwordHash String     @map("password_hash")
+  invitationId String     @unique @map("invitation_id") @db.Uuid
+  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz()
+  invitation   Invitation @relation(fields: [invitationId], references: [id], onDelete: Restrict)
+
+  @@map("app_user")
+}
+
+model Session {
+  sid    String   @id @db.VarChar
+  sess   Json     @db.Json
+  expire DateTime @db.Timestamp(6)
+
+  @@index([expire], map: "IDX_session_expire")
+  @@map("session")
+}

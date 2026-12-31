@@ -57,10 +57,11 @@ Mỗi lát cắt phải đạt Definition of Done của WORKFLOW: tiêu chí ngh
 - [x] **M1.3 · Gắn script `data:import` & kiểm chứng KT-01** — đã thêm `"data:import"` vào `package.json` gốc, sửa timeout `$transaction` (`30_000 ms`) trong `import-jobs.ts`. Bằng chứng (28/12/2026): công bố `b-2026-08-23-44d2ea79` khớp **`543 / 360 / 183`** (`disclosed`: `213`, `negotiable`: `330`, `12` vị trí); PostgreSQL tự chặn cả 3 ca vi phạm `CHECK` (`active_batch_singleton_check` và `job_posting_salary_pair_check`); đợt hiện hành vẫn nguyên `543` tin; `npm run check` đạt (**4 file / 35 tests pass**). *(Tích hợp thử tệp Parquet lỗi qua CLI sẽ bổ sung cùng test DB thử `jobs_test` khi làm kiểm thử tích hợp M5 / KT-01 đầy đủ.)*
 
 ### M2 · Tài khoản (KT-02 → KT-04, AC-01 → AC-08, AC-38 → AC-40, AC-44)
-- [ ] CLI `npm run invite -- <email>`: mã 32 byte, chỉ lưu giá trị băm, hạn 24 giờ.
-- [ ] Đăng ký trong giao dịch, Argon2id, mật khẩu 15–128 ký tự.
-- [ ] Đăng nhập, phiên lưu ở PostgreSQL (30 phút không thao tác), Guard, CSRF, giới hạn tần suất (429), đăng xuất.
-- [ ] Đạt khi: API dữ liệu trả 401 khi không có phiên. Hai lần đăng ký đồng thời chỉ một lần thành công.
+- [x] **M2.1 · Schema & migration `invitation`, `app_user`, `session`** — khớp đặc tả §5.2 và lược đồ `connect-pg-simple`. Bằng chứng (29/12/2026): áp dụng `20261229095503_add_identity_tables` trên `jobs_dev`, `db:generate` (`7.10.1`), `\d` xác nhận đủ PK/UNIQUE/FK/index `IDX_session_expire`, `npm run check` đạt (**4 file / 35 tests pass**).
+- [x] **M2.2 · Quy tắc miền Identity & CLI `npm run invite -- <email>`** — `identity-rules.ts` + unit test (8/8), `apps/api/src/cli/invite.ts`, script `"invite"` ở `package.json` gốc. Bằng chứng (29/12/2026): `npm run invite -- " HR@Example.TEST"` tự chuẩn hóa thành `hr@example.test`, bảng `invitation` chỉ lưu `token_hash` (64 hex, `used_at` trống, hạn 24h UTC), `npm run check` đạt (**5 file / 43 tests pass**).
+- [x] **M2.3 · API xác thực, phiên & bảo mật** — `argon2@^0.45.3`, `express-session@^1.19.0`, `connect-pg-simple@^10.0.0`, `SessionAuthGuard`, `AuthRateLimiter` (`429`), `PrismaModule`, `IdentityModule`, 5 endpoint `/api/v1/auth/*`, migrate `jobs_test` và integration test `apps/api/test/auth.test.ts`. Bằng chứng (31/12/2026): `npm run check` đạt (**6 file / 48 tests pass**), gồm đăng ký đồng thời `[201, 403]`, thiếu CSRF `403`, đăng nhập sai > 5 lần `429` + `Retry-After`, biên phiên `29m59s` còn hạn vs `30m00s` hết hạn.
+- [ ] **M2.4 · Giao diện `SCR-01` (`/register`) và `SCR-02` (`/login`)** — xác minh lời mời, đăng ký, đăng nhập, đăng xuất.
+- [ ] Đạt khi: API dữ liệu trả 401 khi không có phiên; hai lần đăng ký đồng thời chỉ một lần thành công (KT-02 → KT-04).
 
 ### M3 · Luồng Web đầu tiên (KT-05, AC-09 → AC-14)
 - [ ] `GET /dashboard` và `GET /role-rankings` lọc theo nguồn, tách 4 lớp: domain, application, infrastructure, presentation.

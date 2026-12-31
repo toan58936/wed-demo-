@@ -1,18 +1,21 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { resolve } from 'node:path';
-import { PrismaService } from './common/prisma.service.js';
-import { HealthController } from './health.controller.js';
+import { PrismaModule } from './common/prisma.module.js';
 import { validateEnv } from './config/env.validation.js';
+import { HealthController } from './health.controller.js';
+import { IdentityModule } from './modules/identity/identity.module.js';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
+      isGlobal: true,
       envFilePath: resolve(import.meta.dirname, '../../../.env'),
       validate: validateEnv,
     }),
+    PrismaModule,
+    IdentityModule,
   ],
   controllers: [HealthController],
-  providers: [PrismaService],
 })
 export class AppModule {}
