@@ -11,6 +11,7 @@ Chỉ đánh dấu `[x]` khi đã ghi bằng chứng (lệnh đã chạy, kết 
 
 - [x] **QD-01 · Test framework:** đã chuyển từ `node:test` sang Vitest (`vitest` 5.1.2 + `unplugin-swc` + `@swc/core`) để khớp đặc tả §4.3. Bằng chứng: `npm run check` đạt ngày 21/12/2026 (`test/health.test.ts` pass 1/1).
 - [x] **QD-02 · Dữ liệu mẫu:** đã gộp `data/processed/jobs_topcv.parquet` và `jobs_itviec.parquet` thành `data/jobs_2026-08-23.parquet` bằng `data/merge_sample.py` (nằm ngoài mã Web). Bằng chứng: 543 tin (`topcv`: 360, `itviec`: 183), `batch_date=2026-08-23` kiểu ngày (`date32`), 15 cột (12 bắt buộc + 3 tham khảo), bỏ `description_raw`/`url`; `git check-ignore` xác nhận cả hai tệp đều bị `.gitignore` bỏ qua.
+- [x] **QD-03 · Độ dài mật khẩu tối thiểu (31/12/2026):** chủ dự án chốt hạ ngưỡng mật khẩu tạo mới từ `15–128` xuống `8–128` ký tự cho bản V1 cục bộ; đã đồng bộ mã nguồn (`identity-rules.ts`, `identity.service.ts`, `identity-rules.test.ts`, `RegisterPage.jsx`) và ghi chú trực tiếp trong đặc tả (`BR-16`, `KT-02`, `AC-03`, `D-04`).
 
 ---
 
@@ -60,8 +61,8 @@ Mỗi lát cắt phải đạt Definition of Done của WORKFLOW: tiêu chí ngh
 - [x] **M2.1 · Schema & migration `invitation`, `app_user`, `session`** — khớp đặc tả §5.2 và lược đồ `connect-pg-simple`. Bằng chứng (29/12/2026): áp dụng `20261229095503_add_identity_tables` trên `jobs_dev`, `db:generate` (`7.10.1`), `\d` xác nhận đủ PK/UNIQUE/FK/index `IDX_session_expire`, `npm run check` đạt (**4 file / 35 tests pass**).
 - [x] **M2.2 · Quy tắc miền Identity & CLI `npm run invite -- <email>`** — `identity-rules.ts` + unit test (8/8), `apps/api/src/cli/invite.ts`, script `"invite"` ở `package.json` gốc. Bằng chứng (29/12/2026): `npm run invite -- " HR@Example.TEST"` tự chuẩn hóa thành `hr@example.test`, bảng `invitation` chỉ lưu `token_hash` (64 hex, `used_at` trống, hạn 24h UTC), `npm run check` đạt (**5 file / 43 tests pass**).
 - [x] **M2.3 · API xác thực, phiên & bảo mật** — `argon2@^0.45.3`, `express-session@^1.19.0`, `connect-pg-simple@^10.0.0`, `SessionAuthGuard`, `AuthRateLimiter` (`429`), `PrismaModule`, `IdentityModule`, 5 endpoint `/api/v1/auth/*`, migrate `jobs_test` và integration test `apps/api/test/auth.test.ts`. Bằng chứng (31/12/2026): `npm run check` đạt (**6 file / 48 tests pass**), gồm đăng ký đồng thời `[201, 403]`, thiếu CSRF `403`, đăng nhập sai > 5 lần `429` + `Retry-After`, biên phiên `29m59s` còn hạn vs `30m00s` hết hạn.
-- [ ] **M2.4 · Giao diện `SCR-01` (`/register`) và `SCR-02` (`/login`)** — xác minh lời mời, đăng ký, đăng nhập, đăng xuất.
-- [ ] Đạt khi: API dữ liệu trả 401 khi không có phiên; hai lần đăng ký đồng thời chỉ một lần thành công (KT-02 → KT-04).
+- [x] **M2.4 · Giao diện `SCR-01` (`/register`) và `SCR-02` (`/login`)** — xác minh lời mời, đăng ký, đăng nhập, đăng xuất. Bằng chứng (31/12/2026): `api-client.js`, `RegisterPage.jsx`, `LoginPage.jsx`, `App.jsx` (`BrowserRouter`, Protected Route, Đăng xuất kèm `X-CSRF-Token`); `npm run check` đạt (Prettier, ESLint API+Web, `tsc --noEmit`, 4 unit test + `health.test.ts`), `test/auth.test.ts` 5/5, `npm run build` đạt; trình duyệt xác nhận trọn vòng `/register#token=...` (`reviewer@example.test`, chặn mật khẩu ngắn) → đăng ký → `/login` → `/dashboard` → **Đăng xuất** về `/login`.
+- [~] Đạt khi: API dữ liệu trả 401 khi không có phiên; hai lần đăng ký đồng thời chỉ một lần thành công (KT-02 → KT-04). *(Đã xác nhận đăng ký đồng thời `[201, 403]` ở `auth.test.ts`; chờ xác nhận `401` trên 2 API dữ liệu thật khi làm M3.)*
 
 ### M3 · Luồng Web đầu tiên (KT-05, AC-09 → AC-14)
 - [ ] `GET /dashboard` và `GET /role-rankings` lọc theo nguồn, tách 4 lớp: domain, application, infrastructure, presentation.

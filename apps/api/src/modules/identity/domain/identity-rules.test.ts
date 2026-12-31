@@ -17,9 +17,9 @@ describe('identity-rules (đặc tả BR-01, BR-02, BR-16, AC-02, AC-03)', () =>
   });
 
   it.each([
-    ['14 ký tự bị từ chối', 'a'.repeat(14), false],
-    ['15 ký tự được chấp nhận', 'a'.repeat(15), true],
-    ['15 ký tự có khoảng trắng được giữ nguyên', 'abc def ghi jkl', true],
+    ['7 ký tự bị từ chối', 'a'.repeat(7), false],
+    ['8 ký tự được chấp nhận', 'a'.repeat(8), true],
+    ['8 ký tự có khoảng trắng được giữ nguyên', 'abc defg', true],
     ['128 ký tự được chấp nhận', 'a'.repeat(128), true],
     ['129 ký tự bị từ chối', 'a'.repeat(129), false],
   ])('kiểm tra độ dài mật khẩu: %s', (_label, password, expected) => {

@@ -71,7 +71,7 @@ export class IdentityService {
       throw new BadRequestException({
         code: 'INVALID_INPUT',
         field: 'password',
-        message: 'Mật khẩu phải dài từ 15 đến 128 ký tự.',
+        message: 'Mật khẩu phải dài từ 8 đến 128 ký tự.',
       });
     }
     const email = normalizeEmail(input.email);
