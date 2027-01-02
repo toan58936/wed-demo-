@@ -19,11 +19,19 @@
   - Áp dụng **QD-03** (hạ mật khẩu tối thiểu `15 → 8` ký tự, đồng bộ 4 tệp mã/test và ghi chú trong đặc tả `BR-16`, `KT-02`, `AC-03`, `D-04`).
   - Bằng chứng (31/12/2026): `npm run build` đạt (`474ms`), `test/auth.test.ts` 5/5, ảnh chụp trình duyệt xác nhận trọn vòng `/register#token=...` (`reviewer@example.test`, chặn mật khẩu ngắn) → đăng ký → `/login` → `/dashboard` → **Đăng xuất** về `/login`.
 
+- **M3 · Bước 1 (`infrastructure/pg-ranking-reader.ts`):** tạo `PgRankingReader` (SQL tham số `Prisma.sql`, `getActiveBatch`, `getOverview`, `getCatalogs`, `getRoleRankings`) và `formatCodeLabel`. Bằng chứng (02/01/2027): đã đối chiếu tệp thật, `npm run typecheck -w apps/api` đạt không lỗi.
+- **M3 · Bước 2 (`application/dashboard.service.ts`):** tạo `DashboardService` với 2 use-case `openDashboard` và `getRoleRankings` (kiểm `503 BATCH_NOT_READY`, `400 INVALID_FILTER`, `409 BATCH_CHANGED`). Bằng chứng (02/01/2027): đã đối chiếu tệp thật, `npm run typecheck -w apps/api` đạt không lỗi.
+- **M3 · Bước 3 (`presentation/dashboard.controller.ts`):** tạo `DashboardController` với 2 route `GET /api/v1/dashboard` và `GET /api/v1/role-rankings`, bảo vệ cả class bằng `@UseGuards(SessionAuthGuard)` và kiểm allow-list query keys. Bằng chứng (02/01/2027): đã đối chiếu tệp thật, `npm run typecheck -w apps/api` đạt không lỗi.
+- **M3 · Bước 4 (`recruitment-analytics.module.ts`):** đóng gói `IdentityModule`, `DashboardController`, `DashboardService`, `PgRankingReader`. Bằng chứng (02/01/2027): đã đối chiếu tệp thật, `npm run typecheck -w apps/api` đạt không lỗi.
+- **M3 · Bước 5 (`app.module.ts`):** gắn `RecruitmentAnalyticsModule` vào gốc ứng dụng. Bằng chứng (02/01/2027): đã đối chiếu tệp thật, `npm run check` đạt (**6 file / 48 tests pass**), log NestJS xác nhận `Mapped {/api/v1/dashboard, GET}` và `Mapped {/api/v1/role-rankings, GET}`.
+- **M3 · Bước 6 (`apps/api/vitest.config.ts`):** thêm `fileParallelism: false` để các tệp integration test trên `jobs_test` chạy tuần tự, không xóa chéo bảng. Bằng chứng (02/01/2027): `npm run typecheck -w apps/api; npm test -w apps/api` đạt (**6 file / 48 tests pass**).
+- **M3 · Bước 7 (`apps/api/test/dashboard.test.ts`):** kiểm thử tích hợp 2 API dữ liệu (`401 SESSION_REQUIRED` + `no-store`, `503 BATCH_NOT_READY`, `200 /dashboard`, lọc `source` giữ nguyên 3 thẻ, `409 BATCH_CHANGED`, `400 INVALID_FILTER`). Bằng chứng (02/01/2027): `npm run check` đạt (**7 file / 53 tests pass**). Chốt `[x]` **M2** và backend **M3**.
+
 ## Chưa commit
-Các thay đổi của M1–M2.4, `QD-03` trong `docs/Web-V1-Dashboard-Data-IT.html`, cùng `AGENTS.md`, `plans/CHECKLIST.md`, `plans/CURRENT.md`. *(Không dùng `git add .`, bỏ qua `prompt.txt`.)*
+Các thay đổi của `AGENTS.md`, 4 tệp mới của `recruitment-analytics`, `app.module.ts`, `vitest.config.ts`, `test/dashboard.test.ts`, `plans/CHECKLIST.md`, `plans/CURRENT.md`. *(Không dùng `git add .`, bỏ qua `prompt.txt`.)*
 
 ## Trở ngại
 Không có.
 
 ## Hành động tiếp theo (duy nhất)
-Bắt đầu **M3.1 · Tầng dữ liệu `recruitment-analytics`**: thiết kế & tạo `apps/api/src/modules/recruitment-analytics/infrastructure/pg-ranking-reader.ts` (truy vấn SQL có tham số đọc đợt hiện hành, 3 thẻ tổng quan cố định theo cả đợt `543/360/183`, và bảng xếp hạng vị trí lọc theo `source` — không lọc chéo vào 3 thẻ).
+Bắt đầu giao diện **M3 · Frontend `SCR-03` (`/dashboard`)**: cài `@tanstack/react-query` vào `apps/web` (hoặc xác nhận cách quản lý dữ liệu server trước khi tạo `DashboardPage.jsx` với 3 thẻ tổng quan `543/360/183`, chọn nguồn và bảng xếp hạng).

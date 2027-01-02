@@ -7,6 +7,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts', 'test/**/*.test.ts'],
+    fileParallelism: false,
   },
   plugins: [swc.vite({ module: { type: 'es6' } })],
 });

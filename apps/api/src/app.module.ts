@@ -5,6 +5,7 @@ import { PrismaModule } from './common/prisma.module.js';
 import { validateEnv } from './config/env.validation.js';
 import { HealthController } from './health.controller.js';
 import { IdentityModule } from './modules/identity/identity.module.js';
+import { RecruitmentAnalyticsModule } from './modules/recruitment-analytics/recruitment-analytics.module.js';
 
 @Module({
   imports: [
@@ -15,6 +16,7 @@ import { IdentityModule } from './modules/identity/identity.module.js';
     }),
     PrismaModule,
     IdentityModule,
+    RecruitmentAnalyticsModule,
   ],
   controllers: [HealthController],
 })

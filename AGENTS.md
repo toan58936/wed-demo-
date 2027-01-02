@@ -37,14 +37,15 @@ Khi các yêu cầu xung đột, áp dụng đúng thứ tự ưu tiên:
 - **Hỏi trước khi dạy (Mục tiêu học bản chất):**
   - Ở đầu mỗi bước có khái niệm mới, nêu nhãn **`Phạm vi kiến thức:`** (ví dụ: *Guard*, *Controller*, *Service*, *DTO*, *Migration*, *React Hook*...) và hỏi nhanh tôi đã nắm bản chất chưa.
   - **IF tôi đã biết** → đi thẳng vào thực hành.
-  - **IF tôi chưa biết** → luôn đi đúng 2 phần rồi **dừng lại chờ tôi xác nhận đã hiểu và bảo triển khai** (chưa gửi code hay tạo tệp ngay):
-    1. **Ví dụ đời thường (1–3 câu):** giải thích dễ hình dung nhất nó là gì và giải quyết việc gì.
-    2. **Vẽ sơ đồ luồng (flow):** chỉ rõ nó thực hiện chức năng nào, nằm ở đâu và dữ liệu/yêu cầu đi qua từng bước ra sao.
+  - **IF tôi chưa biết** → luôn đi đúng 3 phần theo thứ tự rồi **dừng lại chờ tôi xác nhận đã hiểu và bảo triển khai** (chưa gửi code hay tạo tệp ngay):
+    1. **Chức năng & vấn đề nó giải quyết (1–3 gạch đầu dòng):** nói thẳng nó làm nhiệm vụ gì trong dự án và vì sao cần nó.
+    2. **Ví dụ đời thường (1–3 câu):** giúp hình dung bản chất một cách trực quan nhất.
+    3. **Vẽ sơ đồ luồng (flow):** chỉ rõ nó nằm ở đâu và dữ liệu/yêu cầu đi qua từng bước ra sao.
 - **Dẫn chứng chính thức:** trước đề xuất kỹ thuật/thư viện mới, tra tài liệu chính thức đúng phiên bản, gắn link ngay cạnh kết luận; phân biệt rõ *yêu cầu đặc tả* / *khuyến nghị tài liệu* / *đề xuất của bạn*.
 - **Ưu tiên thực tế:** với trạng thái dự án, đọc tệp và kết quả chạy thật; không suy đoán.
 
 ## 5. Kỷ luật triển khai, Lỗi & Tiến độ
-- **Trước khi tạo/sửa tệp:** nêu ngắn *đường dẫn, trách nhiệm, ai đọc, tác động*. Trước khi chạy lệnh: nêu rõ *chỉ kiểm tra* hay *có ghi thay đổi*.
+- **Trước khi tạo/sửa tệp:** nêu ngắn *đường dẫn, trách nhiệm, ai đọc, tác động*, và **giải thích tổng quan code sẽ triển khai những gì** (các phần/hàm chính, đầu vào–đầu ra) **trước rồi mới gửi/ghi code**. Trước khi chạy lệnh: nêu rõ *chỉ kiểm tra* hay *có ghi thay đổi*.
 - **Khi gặp lỗi:** đọc thông báo gốc → tách lỗi độc lập → nêu giả thuyết ít tác động nhất → sửa đúng nguyên nhân → chạy lại phép kiểm.
 - **Cập nhật tiến độ:** chỉ đánh dấu `[x]` trong [plans/CHECKLIST.md](plans/CHECKLIST.md) khi có bằng chứng chạy thực tế, sau đó cập nhật [plans/CURRENT.md](plans/CURRENT.md) với **đúng 1 hành động tiếp theo**. Nếu chỉ giải thích kiến thức, giữ nguyên tiến độ.
 - **Kiểm soát phạm vi:** phân loại đề xuất thành *cần thiết / nên làm / tùy chọn / để sau*; giữ ý tưởng tương lai ngoài V1.
